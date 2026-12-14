@@ -1,0 +1,306 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand: #c5221f;
+  --color-brand-strong: #a50e0e;
+  --color-brand-soft: #fce8e6;
+  --color-canvas: #f6f8fc;
+  --color-ink: #202124;
+  --color-muted: #5f6368;
+  --color-line: #e5e7eb;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+/* The light theme is light only. Without this, browsers that darken pages
+ * themselves (DuckDuckGo on Android with the system set to dark) darken it.
+ * html.dark below switches to the dark scheme. */
+html {
+  color-scheme: only light;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: #c7c9cc;
+  border-radius: 999px;
+  border: 3px solid transparent;
+  background-clip: content-box;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+@media (max-width: 767px) {
+  html {
+    font-size: 110%;
+  }
+
+  .text-\[11px\] {
+    font-size: 0.6875rem;
+  }
+
+  .text-\[10px\] {
+    font-size: 0.625rem;
+  }
+}
+
+/* Minimal entrance for the message that replaces another one in the same
+   conversation: it slides into place instead of the whole pane reloading. */
+@keyframes thread-message-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.thread-message-in {
+  animation: thread-message-in 160ms ease-out;
+}
+
+.rich-editor:empty::before {
+  content: attr(data-placeholder);
+  color: var(--color-muted);
+  pointer-events: none;
+}
+
+.rich-editor p,
+.rich-editor div {
+  margin: 0 0 0.5em;
+}
+
+.rich-editor ul {
+  list-style: disc;
+  padding-left: 1.4rem;
+  margin: 0 0 0.5em;
+}
+
+.rich-editor ol {
+  list-style: decimal;
+  padding-left: 1.4rem;
+  margin: 0 0 0.5em;
+}
+
+.rich-editor blockquote {
+  margin: 0 0 0.5em;
+  border-left: 3px solid var(--color-line);
+  padding-left: 0.75rem;
+  color: var(--color-muted);
+}
+
+.rich-editor a {
+  color: var(--color-brand);
+  text-decoration: underline;
+}
+
+/* The signature is drawn as its own block: a separator above it keeps it
+   visually distinct from the message body and stops its styling from leaking
+   into the lines the user types. */
+.rich-editor [data-signature] {
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--color-line);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .thread-message-in {
+    animation: none;
+  }
+}
+
+/* Dark theme.
+ *
+ * Tailwind v4 utilities point at --color-* variables, so flipping the slate
+ * scale changes every text/bg slate class at once instead of editing hundreds
+ * of components. The few literal surfaces are mapped below: white cards become
+ * the raised surface, while solid dark buttons keep a dark background so their
+ * white labels stay readable.
+ */
+html.dark {
+  color-scheme: dark;
+  --color-canvas: #0b1220;
+  --color-ink: #e5e7eb;
+  --color-muted: #94a3b8;
+  --color-line: #1f2937;
+  --color-brand-soft: #3a1515;
+
+  --color-slate-50: #0b1220;
+  --color-slate-100: #111827;
+  --color-slate-200: #1f2937;
+  --color-slate-300: #374151;
+  --color-slate-400: #4b5563;
+  --color-slate-500: #6b7280;
+  --color-slate-600: #9ca3af;
+  --color-slate-700: #d1d5db;
+  --color-slate-800: #e5e7eb;
+  --color-slate-900: #f3f4f6;
+}
+
+html.dark .bg-slate-900 {
+  background-color: #1e293b;
+}
+
+html.dark .hover\:bg-slate-700:hover {
+  background-color: #334155;
+}
+
+html.dark [class~="bg-white"] {
+  background-color: #111827;
+}
+
+/* The composer's backdrop is white on phones, where the composer fills the
+ * screen, and a dim veil from sm up. The rule above outranks the sm: utility,
+ * which turned the veil into a solid surface hiding the message behind it. */
+@media (min-width: 40rem) {
+  html.dark .sm\:bg-black\/30 {
+    background-color: rgb(0 0 0 / 0.5);
+  }
+}
+
+html.dark .bg-white\/70 {
+  background-color: rgb(17 24 39 / 0.7);
+}
+
+html.dark .hover\:bg-white\/70:hover {
+  background-color: rgb(17 24 39 / 0.7);
+}
+
+html.dark .focus-within\:bg-white:focus-within {
+  background-color: #111827;
+}
+
+html.dark .bg-\[\#eaf1fb\] {
+  background-color: #1f2937;
+}
+
+html.dark .bg-amber-50 {
+  background-color: #2a1f0a;
+}
+
+html.dark .bg-amber-100 {
+  background-color: #3a2a0c;
+}
+
+html.dark .bg-amber-800 {
+  background-color: #92400e;
+}
+
+html.dark .bg-amber-900 {
+  background-color: #78350f;
+}
+
+html.dark .text-amber-600 {
+  color: #fbbf24;
+}
+
+html.dark .text-amber-700 {
+  color: #fcd34d;
+}
+
+html.dark .text-amber-800 {
+  color: #fde68a;
+}
+
+html.dark .text-amber-900 {
+  color: #fef3c7;
+}
+
+html.dark .border-amber-200 {
+  border-color: #78350f;
+}
+
+html.dark .border-amber-300 {
+  border-color: #92400e;
+}
+
+html.dark .bg-red-50 {
+  background-color: #3f1212;
+}
+
+html.dark .bg-red-100 {
+  background-color: #4c1616;
+}
+
+html.dark .border-red-200 {
+  border-color: #7f1d1d;
+}
+
+html.dark .text-brand-strong {
+  color: #fca5a5;
+}
+
+html.dark .bg-emerald-50 {
+  background-color: #052e1b;
+}
+
+html.dark .text-emerald-600 {
+  color: #34d399;
+}
+
+html.dark .text-emerald-700 {
+  color: #6ee7b7;
+}
+
+html.dark .bg-blue-50 {
+  background-color: #0c2340;
+}
+
+html.dark .bg-sky-50 {
+  background-color: #082f49;
+}
+
+html.dark .bg-sky-100 {
+  background-color: #0c4a6e;
+}
+
+html.dark .text-blue-800 {
+  color: #93c5fd;
+}
+
+html.dark .text-sky-900 {
+  color: #bae6fd;
+}
+
+html.dark .border-sky-200 {
+  border-color: #075985;
+}
+
+html.dark .border-sky-300 {
+  border-color: #0369a1;
+}
+
+html.dark ::-webkit-scrollbar-thumb {
+  background-color: #475569;
+}
+
+html.dark .file\:bg-white::file-selector-button {
+  background-color: #111827;
+}
+
+html.dark .focus\:bg-white:focus {
+  background-color: #111827;
+}

@@ -1,0 +1,30 @@
+# Template for the notification cron worker.
+#
+# Copy it to worker/wrangler.toml (gitignored) and set APP_URL:
+#   cp worker/wrangler.toml.example worker/wrangler.toml
+#   npm run cron:deploy
+#
+# npm run cron:deploy creates the file for you when it is missing and stops with
+# an error until APP_URL points at your own Pages deployment.
+
+name = "whelkmail-cron"
+main = "index.ts"
+compatibility_date = "2026-11-01"
+
+[triggers]
+# Every minute: the Pages app decides which accounts are due, so each account
+# follows its own interval (Settings -> account -> Check for mail).
+#
+# Workers Free gives 10 ms of CPU per invocation, which a TLS handshake to an
+# IMAP server rarely fits into: on Free, use `crons = ["*/5 * * * *"]` here. The
+# wake-ups drop fivefold and only the 1 and 2 minute intervals are lost, since
+# they could not complete a sync on that plan anyway.
+crons = ["* * * * *"]
+
+[vars]
+# Your WhelkMail Pages URL, for example https://whelkmail.example.pages.dev
+APP_URL = ""
+
+# The shared secret is not stored here. Set it once before deploying:
+#   npx wrangler secret put CRON_SECRET -c worker/wrangler.toml
+# Use the same value for CRON_SECRET on the Pages project.
